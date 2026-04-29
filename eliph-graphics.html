@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eliph Graphics — Visual Artistry Redefined</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A843;
+    --crimson: #C0392B;
+    --electric: #00D4FF;
+    --violet: #7B2FBE;
+    --lime: #A8FF3E;
+    --dark: #080810;
+    --mid: #0F0F1A;
+    --surface: #13131F;
+    --text: #F0EDE6;
+    --muted: #8A8A9A;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  body:hover .cursor { transform: scale(1); }
+
+  /* Noise Overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9000;
+    opacity: 0.3;
+  }
+
+  /* ====== NAVIGATION ====== */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(8,8,16,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.15em;
+    background: linear-gradient(135deg, var(--gold), var(--crimson), var(--violet));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--dark);
+  }
+
+  /* ====== HERO ====== */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 0 60px;
+  }
+
+  /* Animated gradient orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.25;
+    animation: orb-float 8s ease-in-out infinite;
+  }
+  .orb-1 { width: 600px; height: 600px; background: var(--violet); top: -100px; right: -100px; animation-delay: 0s; }
+  .orb-2 { width: 400px; height: 400px; background: var(--crimson); bottom: -50px; left: 30%; animation-delay: -3s; }
+  .orb-3 { width: 300px; height: 300px; background: var(--electric); top: 30%; left: -50px; animation-delay: -6s; }
+  .orb-4 { width: 250px; height: 250px; background: var(--gold); bottom: 10%; right: 20%; animation-delay: -2s; }
+
+  @keyframes orb-float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -40px) scale(1.05); }
+    66% { transform: translate(-20px, 20px) scale(0.95); }
+  }
+
+  /* Grid lines */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(212,168,67,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,168,67,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fade-up 0.8s 0.3s forwards;
+  }
+  .eyebrow-line {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .eyebrow-text {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 12vw, 11rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fade-up 0.8s 0.5s forwards;
+  }
+  .hero-title .line-1 { display: block; color: var(--text); }
+  .hero-title .line-2 {
+    display: block;
+    background: linear-gradient(90deg, var(--gold), var(--crimson), var(--violet), var(--electric));
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fade-up 0.8s 0.5s forwards, gradient-shift 4s 1.3s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fade-up 0.8s 0.7s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    opacity: 0;
+    animation: fade-up 0.8s 0.9s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, var(--gold), var(--crimson));
+    color: white;
+    padding: 16px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 0 40px rgba(212,168,67,0.2);
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--violet), var(--electric));
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(212,168,67,0.4); }
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    cursor: none;
+    transition: color 0.3s;
+  }
+  .btn-secondary:hover { color: var(--text); }
+  .btn-arrow { transition: transform 0.3s; }
+  .btn-secondary:hover .btn-arrow { transform: translateX(6px); }
+
+  /* Floating badge */
+  .hero-badge {
+    position: absolute;
+    right: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    animation: fade-in 1s 1.2s forwards, badge-spin 20s linear infinite;
+  }
+  .badge-ring {
+    width: 160px;
+    height: 160px;
+    position: relative;
+  }
+  .badge-text {
+    position: absolute;
+    inset: 0;
+  }
+  .badge-center {
+    position: absolute;
+    inset: 30px;
+    background: linear-gradient(135deg, var(--gold), var(--crimson));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    color: white;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  @keyframes badge-spin {
+    from { transform: translateY(-50%) rotate(0deg); }
+    to { transform: translateY(-50%) rotate(360deg); }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ====== MARQUEE ====== */
+  .marquee-section {
+    padding: 32px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    overflow: hidden;
+    position: relative;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 20s linear infinite;
+    width: max-content;
+  }
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 0 40px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .marquee-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ====== SERVICES ====== */
+  #services {
+    padding: 120px 60px;
+    position: relative;
+  }
+  .section-header {
+    margin-bottom: 80px;
+  }
+  .section-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-tag::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .section-title em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--electric), var(--violet));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .service-card {
+    background: var(--surface);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    group: true;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(212,168,67,0.03));
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .service-card:hover { transform: translateY(-4px); }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 0;
+    transition: height 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .service-card:hover .service-accent { height: 100%; }
+
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    line-height: 1;
+    opacity: 0.06;
+    margin-bottom: 32px;
+    color: var(--text);
+  }
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .service-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+    color: var(--text);
+    transition: color 0.3s;
+  }
+  .service-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .service-card:hover .service-link { opacity: 1; transform: translateY(0); }
+
+  /* Colored accents per card */
+  .card-1 .service-accent { background: linear-gradient(to bottom, var(--gold), var(--crimson)); }
+  .card-1 .service-link { color: var(--gold); }
+  .card-2 .service-accent { background: linear-gradient(to bottom, var(--electric), var(--violet)); }
+  .card-2 .service-link { color: var(--electric); }
+  .card-3 .service-accent { background: linear-gradient(to bottom, var(--lime), var(--electric)); }
+  .card-3 .service-link { color: var(--lime); }
+  .card-4 .service-accent { background: linear-gradient(to bottom, var(--violet), var(--crimson)); }
+  .card-4 .service-link { color: var(--violet); }
+  .card-5 .service-accent { background: linear-gradient(to bottom, var(--crimson), var(--gold)); }
+  .card-5 .service-link { color: var(--crimson); }
+  .card-6 .service-accent { background: linear-gradient(to bottom, var(--gold), var(--lime)); }
+  .card-6 .service-link { color: var(--lime); }
+
+  /* ====== SHOWCASE ====== */
+  #work {
+    padding: 120px 60px;
+    background: var(--mid);
+  }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto;
+    gap: 16px;
+    margin-top: 60px;
+  }
+  .port-item {
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    background: var(--surface);
+  }
+  .port-item-1 { grid-column: span 7; grid-row: span 2; }
+  .port-item-2 { grid-column: span 5; }
+  .port-item-3 { grid-column: span 5; }
+  .port-item-4 { grid-column: span 4; }
+  .port-item-5 { grid-column: span 4; }
+  .port-item-6 { grid-column: span 4; }
+
+  .port-visual {
+    width: 100%;
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+  }
+  .port-item-1 .port-visual { aspect-ratio: 4/3; }
+
+  .port-canvas {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    letter-spacing: 0.1em;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .port-item:hover .port-canvas { transform: scale(1.05); }
+
+  .canvas-1 { background: linear-gradient(135deg, #1a0533, #4a0080, #D4A843); color: rgba(255,255,255,0.1); }
+  .canvas-2 { background: linear-gradient(135deg, #001a33, #003366, #00D4FF); color: rgba(255,255,255,0.1); }
+  .canvas-3 { background: linear-gradient(135deg, #1a0a00, #4d1a00, #C0392B); color: rgba(255,255,255,0.1); }
+  .canvas-4 { background: linear-gradient(135deg, #0a1a00, #1a3300, #A8FF3E); color: rgba(0,0,0,0.2); }
+  .canvas-5 { background: linear-gradient(135deg, #1a001a, #3d0050, #7B2FBE); color: rgba(255,255,255,0.1); }
+  .canvas-6 { background: linear-gradient(135deg, #1a0a05, #3d1a00, #D4A843); color: rgba(255,255,255,0.1); }
+
+  .port-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(8,8,16,0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 28px;
+    opacity: 0;
+    transition: opacity 0.4s;
+    backdrop-filter: blur(4px);
+  }
+  .port-item:hover .port-overlay { opacity: 1; }
+  .port-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .port-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    color: white;
+  }
+
+  /* ====== STATS ====== */
+  .stats-section {
+    padding: 80px 60px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--surface);
+  }
+  .stat-item {
+    padding: 40px;
+    border-left: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .stat-item:nth-child(1)::after { background: var(--gold); }
+  .stat-item:nth-child(2)::after { background: var(--electric); }
+  .stat-item:nth-child(3)::after { background: var(--crimson); }
+  .stat-item:nth-child(4)::after { background: var(--lime); }
+  .stat-item:hover::after { transform: scaleX(1); }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4.5rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+  }
+  .stat-item:nth-child(1) .stat-num { color: var(--gold); }
+  .stat-item:nth-child(2) .stat-num { color: var(--electric); }
+  .stat-item:nth-child(3) .stat-num { color: var(--crimson); }
+  .stat-item:nth-child(4) .stat-num { color: var(--lime); }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ====== CONTACT FORM ====== */
+  #contact {
+    padding: 120px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: start;
+    position: relative;
+    overflow: hidden;
+  }
+  #contact::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: var(--surface);
+  }
+
+  .contact-info { position: relative; z-index: 1; padding-top: 16px; }
+  .contact-form-wrap { position: relative; z-index: 1; }
+
+  .contact-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-top: 24px;
+    margin-bottom: 48px;
+  }
+
+  .contact-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(212,168,67,0.1);
+    border: 1px solid rgba(212,168,67,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-text { color: var(--muted); font-size: 0.9rem; }
+  .contact-value { color: var(--text); font-size: 0.95rem; margin-top: 2px; }
+
+  /* ====== ANIMATED FORM ====== */
+  .form-box {
+    background: var(--dark);
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .form-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(212,168,67,0.05), rgba(123,47,190,0.05));
+    pointer-events: none;
+  }
+
+  /* Animated border */
+  .form-box::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid transparent;
+    background: linear-gradient(135deg, var(--gold), var(--violet), var(--electric), var(--crimson)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 32px;
+    color: var(--text);
+  }
+  .form-title span {
+    background: linear-gradient(90deg, var(--gold), var(--crimson));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .form-group {
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .form-label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    transition: color 0.3s;
+  }
+  .form-group:focus-within .form-label { color: var(--gold); }
+
+  .form-input, .form-textarea, .form-select {
+    width: 100%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--text);
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s;
+    cursor: none;
+    -webkit-appearance: none;
+    appearance: none;
+    position: relative;
+  }
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--gold);
+    background: rgba(212,168,67,0.04);
+    box-shadow: 0 0 0 1px rgba(212,168,67,0.2), 0 0 20px rgba(212,168,67,0.05);
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(138,138,154,0.5); }
+  .form-textarea { resize: vertical; min-height: 120px; }
+
+  .form-select option { background: var(--dark); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* Input highlight animation */
+  .input-highlight {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--crimson));
+    transition: width 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .form-group:focus-within .input-highlight { width: 100%; }
+
+  .form-submit {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--gold), var(--crimson));
+    border: none;
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.2em;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-top: 8px;
+  }
+  .form-submit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--violet), var(--electric));
+    transform: translateX(-100%);
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(212,168,67,0.3); }
+  .form-submit:hover::before { transform: translateX(0); }
+  .form-submit span { position: relative; z-index: 1; }
+
+  /* Success state */
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 48px;
+    position: absolute;
+    inset: 0;
+    background: var(--dark);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  .form-success.active { display: flex; }
+  .success-icon {
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--lime);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    animation: success-pop 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @keyframes success-pop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .success-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+    color: var(--lime);
+    margin-bottom: 12px;
+  }
+  .success-msg { color: var(--muted); font-size: 0.9rem; }
+
+  /* ====== FOOTER ====== */
+  footer {
+    background: var(--mid);
+    padding: 60px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    letter-spacing: 0.1em;
+    background: linear-gradient(135deg, var(--gold), var(--crimson));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 4px;
+  }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    list-style: none;
+  }
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-social {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+  }
+  .social-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .social-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(212,168,67,0.05);
+  }
+  .footer-bottom {
+    padding: 20px 60px;
+    background: var(--dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.05em; }
+
+  /* ====== SCROLL ANIMATIONS ====== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fade-in 1s 1.5s forwards;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    animation: scroll-anim 1.5s ease infinite;
+  }
+  @keyframes scroll-anim {
+    from { top: -100%; }
+    to { top: 200%; }
+  }
+  .scroll-text {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+  }
+
+  /* Color bars strip */
+  .color-strip {
+    height: 3px;
+    background: linear-gradient(90deg,
+      var(--gold) 0%, var(--gold) 20%,
+      var(--crimson) 20%, var(--crimson) 40%,
+      var(--violet) 40%, var(--violet) 60%,
+      var(--electric) 60%, var(--electric) 80%,
+      var(--lime) 80%, var(--lime) 100%
+    );
+    animation: strip-slide 3s ease-in-out infinite;
+    background-size: 200% 100%;
+  }
+  @keyframes strip-slide {
+    0%, 100% { background-position: 0% 0%; }
+    50% { background-position: 100% 0%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Color Strip -->
+<div class="color-strip"></div>
+
+<!-- Navigation -->
+<nav>
+  <div class="logo">ELIPH</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Get Started</button>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Premium Creative Studio</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="line-1">VISUAL</span>
+      <span class="line-2">ARTISTRY</span>
+    </h1>
+    <p class="hero-sub">We craft identities that demand attention — branding, motion, and design systems for brands that refuse to be ordinary.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn-primary">
+        <span>View Our Work</span>
+        <span>→</span>
+      </a>
+      <a href="#contact" class="btn-secondary">
+        Start a Project <span class="btn-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Rotating badge -->
+  <div class="hero-badge">
+    <div class="badge-ring">
+      <svg class="badge-text" viewBox="0 0 160 160">
+        <defs>
+          <path id="circle-path" d="M 80,80 m -60,0 a 60,60 0 1,1 120,0 a 60,60 0 1,1 -120,0"/>
+        </defs>
+        <text fill="rgba(212,168,67,0.7)" font-size="11" font-family="'DM Sans'" letter-spacing="6">
+          <textPath href="#circle-path">ELIPH GRAPHICS · DESIGN STUDIO · </textPath>
+        </text>
+      </svg>
+      <div class="badge-center">SINCE<br>2019</div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <!-- Duplicated for seamless loop -->
+    <div class="marquee-item"><div class="marquee-dot"></div> Brand Identity</div>
+    <div class="marquee-item"><div class="marquee-dot"></div> Motion Design</div>
+    <div class="marquee-item"><div class="marquee-dot"></div> UI/UX Design</div>
+    <div class="marquee-item"><div class="marquee-dot"></div> Print Media</div>
+    <div class="marquee-item"><div class="marquee-dot"></div> Logo Creation</div>
+    <div class="marquee-item"><div class="marquee-dot"></div> Social Media</div>
+    <div class="marquee-item"><div class="marquee-dot"></div> Brand Identity</div>
+    <div class="marquee-item"><div class="marquee-dot"></div> Motion Design</div>
+    <div class="marquee-item"><div class="marquee-dot"></div> UI/UX Design</div>
+    <div class="marquee-item"><div class="marquee-dot"></div> Print Media</div>
+    <div class="marquee-item"><div class="marquee-dot"></div> Logo Creation</div>
+    <div class="marquee-item"><div class="marquee-dot"></div> Social Media</div>
+  </div>
+</div>
+
+<!-- Services -->
+<section id="services">
+  <div class="section-header reveal">
+    <div class="section-tag">What We Do</div>
+    <h2 class="section-title">Creative <em>Services</em></h2>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card card-1 reveal reveal-delay-1">
+      <div class="service-accent"></div>
+      <div class="service-num">01</div>
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect x="2" y="2" width="12" height="12" stroke="#D4A843" stroke-width="1.5"/>
+          <rect x="18" y="2" width="12" height="12" stroke="#D4A843" stroke-width="1.5"/>
+          <rect x="2" y="18" width="12" height="12" stroke="#D4A843" stroke-width="1.5"/>
+          <circle cx="24" cy="24" r="6" stroke="#D4A843" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="service-name">Brand Identity</div>
+      <div class="service-desc">Complete visual identity systems — logos, color palettes, typography, and brand guidelines that tell your story.</div>
+      <a href="#contact" class="service-link">Explore ↗</a>
+    </div>
+
+    <div class="service-card card-2 reveal reveal-delay-2">
+      <div class="service-accent"></div>
+      <div class="service-num">02</div>
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="12" stroke="#00D4FF" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <path d="M16 8 L20 16 L16 24 L12 16 Z" stroke="#00D4FF" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="service-name">Motion Design</div>
+      <div class="service-desc">Animated logos, explainer videos, and motion graphics that bring your brand to life in the digital world.</div>
+      <a href="#contact" class="service-link">Explore ↗</a>
+    </div>
+
+    <div class="service-card card-3 reveal reveal-delay-3">
+      <div class="service-accent"></div>
+      <div class="service-num">03</div>
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect x="4" y="6" width="24" height="18" rx="2" stroke="#A8FF3E" stroke-width="1.5"/>
+          <path d="M10 12h12M10 16h8" stroke="#A8FF3E" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="service-name">UI/UX Design</div>
+      <div class="service-desc">Beautiful, intuitive interfaces that convert visitors into customers through strategic user experience design.</div>
+      <a href="#contact" class="service-link">Explore ↗</a>
+    </div>
+
+    <div class="service-card card-4 reveal reveal-delay-1">
+      <div class="service-accent"></div>
+      <div class="service-num">04</div>
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M6 26 L16 6 L26 26" stroke="#7B2FBE" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M10 18h12" stroke="#7B2FBE" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="service-name">Print Media</div>
+      <div class="service-desc">Brochures, business cards, packaging, and all print collateral designed for maximum visual impact.</div>
+      <a href="#contact" class="service-link">Explore ↗</a>
+    </div>
+
+    <div class="service-card card-5 reveal reveal-delay-2">
+      <div class="service-accent"></div>
+      <div class="service-num">05</div>
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="10" stroke="#C0392B" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="4" fill="#C0392B" opacity="0.4"/>
+          <path d="M16 6V4M16 28V26M6 16H4M28 16H26" stroke="#C0392B" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="service-name">Logo Design</div>
+      <div class="service-desc">Iconic, memorable logos that capture the essence of your brand and stand the test of time.</div>
+      <a href="#contact" class="service-link">Explore ↗</a>
+    </div>
+
+    <div class="service-card card-6 reveal reveal-delay-3">
+      <div class="service-accent"></div>
+      <div class="service-num">06</div>
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect x="4" y="8" width="10" height="10" rx="2" stroke="#A8FF3E" stroke-width="1.5"/>
+          <rect x="18" y="8" width="10" height="10" rx="2" stroke="#A8FF3E" stroke-width="1.5"/>
+          <path d="M4 22h10M18 22h10" stroke="#A8FF3E" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M14 13h4" stroke="#A8FF3E" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="service-name">Social Media</div>
+      <div class="service-desc">Scroll-stopping content templates, campaign visuals, and social media kits built for engagement.</div>
+      <a href="#contact" class="service-link">Explore ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio -->
+<section id="work">
+  <div class="section-header reveal">
+    <div class="section-tag">Portfolio</div>
+    <h2 class="section-title">Selected <em>Work</em></h2>
+  </div>
+
+  <div class="portfolio-grid reveal">
+    <div class="port-item port-item-1">
+      <div class="port-visual">
+        <div class="port-canvas canvas-1">
+          <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="80" stroke="rgba(212,168,67,0.3)" stroke-width="1"/>
+            <circle cx="100" cy="100" r="60" stroke="rgba(212,168,67,0.2)" stroke-width="1"/>
+            <circle cx="100" cy="100" r="40" fill="rgba(212,168,67,0.1)" stroke="rgba(212,168,67,0.4)" stroke-width="1"/>
+            <text x="100" y="106" text-anchor="middle" fill="rgba(212,168,67,0.8)" font-family="'Bebas Neue'" font-size="20" letter-spacing="3">LUXOR</text>
+          </svg>
+        </div>
+        <div class="port-overlay">
+          <div class="port-label">Brand Identity</div>
+          <div class="port-title">Luxor Premium Co.</div>
+        </div>
+      </div>
+    </div>
+    <div class="port-item port-item-2">
+      <div class="port-visual">
+        <div class="port-canvas canvas-2">
+          <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+            <rect x="20" y="20" width="80" height="80" stroke="rgba(0,212,255,0.4)" stroke-width="1" transform="rotate(15 60 60)"/>
+            <rect x="30" y="30" width="60" height="60" stroke="rgba(0,212,255,0.3)" stroke-width="1"/>
+            <circle cx="60" cy="60" r="15" fill="rgba(0,212,255,0.2)"/>
+          </svg>
+        </div>
+        <div class="port-overlay">
+          <div class="port-label">Motion Design</div>
+          <div class="port-title">TechFlow App</div>
+        </div>
+      </div>
+    </div>
+    <div class="port-item port-item-3">
+      <div class="port-visual">
+        <div class="port-canvas canvas-3">
+          <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+            <path d="M60 20 L100 100 L20 100 Z" stroke="rgba(192,57,43,0.5)" stroke-width="1.5" fill="rgba(192,57,43,0.1)"/>
+            <path d="M60 40 L85 85 L35 85 Z" stroke="rgba(192,57,43,0.3)" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="port-overlay">
+          <div class="port-label">Logo Design</div>
+          <div class="port-title">Apex Industries</div>
+        </div>
+      </div>
+    </div>
+    <div class="port-item port-item-4">
+      <div class="port-visual">
+        <div class="port-canvas canvas-4">
+          <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+            <rect x="10" y="10" width="80" height="80" fill="rgba(168,255,62,0.1)" stroke="rgba(168,255,62,0.3)" stroke-width="1"/>
+            <path d="M30 50h40M50 30v40" stroke="rgba(168,255,62,0.6)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="port-overlay">
+          <div class="port-label">Print Design</div>
+          <div class="port-title">Verde Organic</div>
+        </div>
+      </div>
+    </div>
+    <div class="port-item port-item-5">
+      <div class="port-visual">
+        <div class="port-canvas canvas-5">
+          <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="35" stroke="rgba(123,47,190,0.5)" stroke-width="1" stroke-dasharray="6 4"/>
+            <circle cx="50" cy="50" r="20" fill="rgba(123,47,190,0.2)"/>
+            <path d="M50 30 L55 45 L70 45 L58 55 L63 70 L50 60 L37 70 L42 55 L30 45 L45 45 Z" fill="rgba(123,47,190,0.4)"/>
+          </svg>
+        </div>
+        <div class="port-overlay">
+          <div class="port-label">Social Media</div>
+          <div class="port-title">Stellar Events</div>
+        </div>
+      </div>
+    </div>
+    <div class="port-item port-item-6">
+      <div class="port-visual">
+        <div class="port-canvas canvas-6">
+          <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+            <path d="M20 80 Q50 20 80 80" stroke="rgba(212,168,67,0.6)" stroke-width="1.5" fill="none"/>
+            <path d="M30 80 Q50 35 70 80" stroke="rgba(212,168,67,0.3)" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+        <div class="port-overlay">
+          <div class="port-label">UI/UX Design</div>
+          <div class="port-title">Pulse Dashboard</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="stats-section reveal">
+  <div class="stat-item">
+    <div class="stat-num" data-target="250">0</div>
+    <div class="stat-label">Projects Delivered</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="98">0</div>
+    <div class="stat-label">Client Satisfaction %</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="5">0</div>
+    <div class="stat-label">Years of Excellence</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="40">0</div>
+    <div class="stat-label">Industry Awards</div>
+  </div>
+</div>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="contact-info reveal">
+    <div class="section-tag">Let's Talk</div>
+    <h2 class="section-title">Start a <em>Project</em></h2>
+    <p class="contact-desc">Ready to elevate your brand? Let's create something extraordinary together. We'd love to hear about your vision.</p>
+
+    <div class="contact-detail">
+      <div class="contact-row">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M3 3h12a1 1 0 011 1v9a1 1 0 01-1 1H3a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="#D4A843" stroke-width="1.2"/>
+            <path d="M2 4l7 6 7-6" stroke="#D4A843" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-text">Email Us</div>
+          <div class="contact-value">hello@eliphgraphics.com</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 2C6.24 2 4 4.24 4 7c0 4.25 5 9 5 9s5-4.75 5-9c0-2.76-2.24-5-5-5z" stroke="#D4A843" stroke-width="1.2"/>
+            <circle cx="9" cy="7" r="2" stroke="#D4A843" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-text">Location</div>
+          <div class="contact-value">Lagos, Nigeria · Available Worldwide</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <circle cx="9" cy="9" r="7" stroke="#D4A843" stroke-width="1.2"/>
+            <path d="M9 5v4l3 2" stroke="#D4A843" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-text">Response Time</div>
+          <div class="contact-value">Within 24 hours</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form-wrap reveal reveal-delay-2">
+    <div class="form-box" id="formBox">
+      <div class="form-title">Get a <span>Free Quote</span></div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" placeholder="John">
+          <div class="input-highlight"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-input" placeholder="Doe">
+          <div class="input-highlight"></div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="john@company.com">
+        <div class="input-highlight"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Service Needed</label>
+        <select class="form-select">
+          <option value="">Select a service...</option>
+          <option>Brand Identity</option>
+          <option>Motion Design</option>
+          <option>UI/UX Design</option>
+          <option>Print Media</option>
+          <option>Logo Design</option>
+          <option>Social Media Kit</option>
+          <option>Full Package</option>
+        </select>
+        <div class="input-highlight"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Project Budget</label>
+        <select class="form-select">
+          <option value="">Select budget range...</option>
+          <option>Under $500</option>
+          <option>$500 - $1,500</option>
+          <option>$1,500 - $5,000</option>
+          <option>$5,000+</option>
+        </select>
+        <div class="input-highlight"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Tell Us About Your Project</label>
+        <textarea class="form-textarea" placeholder="Describe your project, goals, and timeline..."></textarea>
+        <div class="input-highlight"></div>
+      </div>
+
+      <button class="form-submit" id="submitBtn" onclick="handleSubmit()">
+        <span>Send Message ↗</span>
+      </button>
+
+      <div class="form-success" id="formSuccess">
+        <div class="success-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M6 14l6 6 10-10" stroke="#A8FF3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="success-title">Message Sent!</div>
+        <div class="success-msg">We'll be in touch within 24 hours.<br>Get ready to create something amazing.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div>
+    <div class="footer-logo">ELIPH GRAPHICS</div>
+    <div class="footer-tagline">Visual Artistry, Redefined.</div>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-social">
+    <a href="#" class="social-btn">IG</a>
+    <a href="#" class="social-btn">TW</a>
+    <a href="#" class="social-btn">BE</a>
+    <a href="#" class="social-btn">LI</a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span class="footer-copy">© 2026 Eliph Graphics. All rights reserved.</span>
+  <span class="footer-copy" style="color: rgba(138,138,154,0.4);">Crafted with passion</span>
+</div>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mx = e.clientX;
+    my = e.clientY;
+    cursor.style.left = mx - 6 + 'px';
+    cursor.style.top = my - 6 + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx - 20 + 'px';
+    ring.style.top = ry - 20 + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Hover effects
+  document.querySelectorAll('a, button, .service-card, .port-item, .social-btn, .stat-item').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2)';
+      ring.style.transform = 'scale(1.5)';
+      ring.style.borderColor = 'var(--electric)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      ring.style.transform = 'scale(1)';
+      ring.style.borderColor = 'var(--gold)';
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Count-up animation for stats
+  function countUp(el, target) {
+    let start = 0;
+    const duration = 2000;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(ease * target) + (target === 98 ? '%' : '+');
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const nums = entry.target.querySelectorAll('[data-target]');
+        nums.forEach(num => countUp(num, parseInt(num.dataset.target)));
+        statsObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelector('.stats-section') && statsObserver.observe(document.querySelector('.stats-section'));
+
+  // Form submission
+  function handleSubmit() {
+    const btn = document.getElementById('submitBtn');
+    btn.style.opacity = '0.7';
+    btn.innerHTML = '<span>Sending...</span>';
+    setTimeout(() => {
+      document.getElementById('formSuccess').classList.add('active');
+    }, 1500);
+  }
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 80) {
+      nav.style.background = 'rgba(8,8,16,0.95)';
+      nav.style.backdropFilter = 'blur(12px)';
+    } else {
+      nav.style.background = 'linear-gradient(to bottom, rgba(8,8,16,0.95), transparent)';
+      nav.style.backdropFilter = 'blur(2px)';
+    }
+  });
+</script>
+</body>
+</html>
